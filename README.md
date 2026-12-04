@@ -1,121 +1,124 @@
-# KINETIQ: Interactive Physics Simulation and Learning Platform
+# KINETIQ — Interactive 2D Physics Simulation & Learning Platform
 
-KINETIQ is a 2D physics simulation and learning platform. A **C++ physics engine**, compiled to
-**WebAssembly**, does all of the physics. A **React + TypeScript** interface turns it into a lab you can
-experiment in: build bodies, launch projectiles, swing pendulums, slide blocks down ramps, collide
-objects, read live graphs, and run guided experiments that end in a PDF report.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-kinetiq--ashy.vercel.app-2563EB?style=for-the-badge&logo=vercel&logoColor=white)](https://kinetiq-ashy.vercel.app/)
+[![C++17](https://img.shields.io/badge/Physics%20Engine-C%2B%2B17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](backend/)
+[![WebAssembly](https://img.shields.io/badge/Runtime-WebAssembly%20(Emscripten)-654FF0?style=for-the-badge&logo=webassembly&logoColor=white)](docs/WASM_API.md)
+[![React 19](https://img.shields.io/badge/Frontend-React%2019%20%2B%20TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=black)](frontend/)
+[![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind%20CSS%204-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](frontend/)
 
-It started as an Object-Oriented Programming course project (a sandbox with gravity, friction and
-collisions) and has been extended into a platform with five dedicated simulations, free-body diagrams,
-energy and momentum analysis, analytics with CSV export, and guided experiments, **without replacing
-the original engine**: the sandbox, its API and its scenes still work.
+**KINETIQ** is a browser-based 2D physics simulation and interactive learning platform powered by a **C++17 physics engine** compiled to **WebAssembly** (`physics_engine.wasm`) and paired with a **React 19 + TypeScript** laboratory interface.
 
-![KINETIQ dashboard](docs/screenshots/01-dashboard.png)
+**Live Application:** [https://kinetiq-ashy.vercel.app/](https://kinetiq-ashy.vercel.app/)
 
-> The hero on the dashboard is the real engine: three projectiles launched by the WebAssembly world.
-> Nothing on this page is animated in JavaScript.
+[![KINETIQ Dashboard](docs/screenshots/01-dashboard.png)](https://kinetiq-ashy.vercel.app/)
 
----
-
-## Features
-
-**Simulation Lab** (`/lab`)
-- **Sandbox**: add circles, rectangles and triangles (static or dynamic) with chosen mass, size and initial
-  velocity; drag bodies; set gravity, friction, time step and the two restitution coefficients; step,
-  pause, reset to the start of the run, undo; five ready-made scenes. A physics inspector shows mass,
-  position, velocity, acceleration, net force and kinetic, potential and mechanical energy.
-- **Projectile motion**: speed, angle, gravity (Earth/Moon/Mars/Jupiter presets), launch height and mass.
-  Shows `T = 2u sinθ / g`, `H = u² sin²θ / 2g`, `R = u² sin 2θ / g` with your numbers substituted, a predicted
-  and a simulated path, and a formula-versus-simulation table.
-- **Spring-mass (simple harmonic motion)**: mass, spring constant and initial displacement; `F = −kx`,
-  `T = 2π√(m/k)`, displacement and velocity graphs.
-- **Pendulum**: length, bob mass, initial angle (to ±170°) and gravity; the *nonlinear* equation is solved
-  with RK4, so large swings show their longer period (compared with the exact elliptic-integral value).
-- **Inclined plane**: angle, mass, static and kinetic friction, gravity and an applied force; normal force,
-  weight components, friction (stick/slip), resultant and acceleration.
-- **Collisions**: two bodies with chosen masses, velocities and coefficient of restitution; Elastic /
-  Inelastic / Perfectly-inelastic presets and a before/after table.
-- **Free-body diagrams** for every module, and for the selected sandbox body: weight, normal, friction,
-  applied, tension and spring forces, resultant and (dashed) components, in one consistent coordinate
-  system (x right, y up).
-- **Energy and momentum**: live KE / PE / total energy for every module with a verdict on whether
-  mechanical energy is conserved (and why), plus total momentum for the sandbox and collisions.
-
-**Analytics** (`/analytics`): position, velocity, acceleration, kinetic, potential and total mechanical
-energy against time for each simulation, with units, tooltips, legends and a time window. **Export CSV**
-writes the complete recording, with units in the header.
-
-**Experiments** (`/experiments`): five guided experiments (projectile verification, conservation of
-mechanical energy, elastic and inelastic collision, simple harmonic motion, friction on an inclined
-plane). Each has an objective, theory, equations, initial conditions, adjustable parameters, the live
-simulation, calculated results (formula against simulation), recorded observations and notes, and a
-**PDF report** (parameters, results, observations and graphs). The ten original Newton's-law
-demonstrations are kept under `/experiments/laws`.
-
-**Physics Concepts** (`/concepts`): the original formula library (23 equations with explanations).
-
-**Dashboard**: real counts, "Recently explored" and "Learning progress" (stored in the browser).
+> **Zero JavaScript Physics:** The hero canvas on the Dashboard runs the real compiled C++ WebAssembly engine—launching three simultaneous projectiles (`62°`, `42°`, and `18°` under `g = 9.8 m/s²`) and streaming live state snapshots to React at 60 FPS.
 
 ---
 
-## Screenshots
+## Table of Contents
 
-| | |
-|---|---|
-| ![Sandbox](docs/screenshots/02-sandbox-lab.png) **Sandbox lab**: inspector, forces, trajectory | ![Projectile](docs/screenshots/03-projectile.png) **Projectile motion** |
-| ![SHM](docs/screenshots/04-shm.png) **Spring-mass (SHM)** | ![Pendulum](docs/screenshots/05-pendulum.png) **Pendulum at a large angle** |
-| ![Incline](docs/screenshots/06-incline.png) **Inclined plane with forces** | ![Collision](docs/screenshots/07-collision.png) **Collisions** |
-| ![Analytics](docs/screenshots/08-analytics.png) **Analytics** | ![Experiment](docs/screenshots/10-experiment.png) **Guided experiment** |
-
-More: [experiments hub](docs/screenshots/09-experiments.png) ·
-[formula library](docs/screenshots/11-concepts.png) · [light theme](docs/screenshots/12-light-theme.png)
-
----
-
-## Technologies
-
-| Layer | Technology |
-|---|---|
-| Physics engine | C++17, STL, no third-party libraries |
-| Browser bridge | Emscripten → WebAssembly, Embind |
-| Frontend | React 19, TypeScript (strict), TanStack Start / Router, Vite |
-| UI | Tailwind CSS 4, shadcn/ui (Radix), Lucide icons, Inter (self-hosted) |
-| Charts | Recharts (live graphs); a canvas renderer for the PDF's print-ready graphs |
-| Reports | jsPDF (loaded only when a report is requested) |
-| Tests | C++ assertion suite (`make test`); Playwright end-to-end suite (`e2e/`) |
+- [Core Capabilities](#core-capabilities)
+- [Simulation Lab Modules (9 Labs)](#simulation-lab-modules-9-labs)
+- [Guided Experiments, Analytics & Formula Library](#guided-experiments-analytics--formula-library)
+- [Screenshots Gallery](#screenshots-gallery)
+- [System Architecture](#system-architecture)
+- [Object-Oriented Design](#object-oriented-design)
+- [Tech Stack](#tech-stack)
+- [Installation & Local Setup](#installation--local-setup)
+- [Testing & Verification](#testing--verification)
+- [Project Structure](#project-structure)
+- [Known Limitations & Future Scope](#known-limitations--future-scope)
 
 ---
 
-## Architecture
+## Core Capabilities
+
+- **True C++ WebAssembly Computation:** All numerical integration, collision impulses, rigid-body inertia, damping regimes, and analytic formula benchmarks execute inside the C++17 engine. TypeScript handles rendering, unit formatting, and user controls.
+- **9 Interactive Simulation Modules:** A multi-body 2D Sandbox plus 8 dedicated physics labs covering kinematics, oscillations, friction, momentum, circular motion, and rotational dynamics.
+- **Real-Time Free-Body Diagrams (FBDs):** Live vector overlays for weight ($mg$), normal force ($N$), static/kinetic friction ($f_s, f_k$), spring force ($-kx$), damping force ($-cv$), tension ($T$), applied forces, and resultant vectors ($\Sigma ec{F}$) in a consistent $+x$ right, $+y$ up coordinate system.
+- **5 Guided Experiments + PDF Lab Reports:** Step-by-step verification labs comparing theoretical formulas against live simulation measurements, complete with `localStorage` observation tables, conclusion notes, and client-side **PDF report generation** (`jsPDF`).
+- **10 Newton's-Law Demonstrations:** Interactive sandbox presets demonstrating Inertia, $F = ma$, Action & Reaction, Free Fall, Parabolic Trajectory, Unequal Mass Impact, and Kinetic Energy with live variable substitution.
+- **Telemetry Analytics & CSV Export:** Synchronized kinematic and energy plots across time windows (`10 s` / `30 s`) with one-click **CSV export** including SI units in headers.
+- **37-Equation Physics Concepts Library:** Searchable reference hub detailing physical meaning, usage guidelines, variable units, and dimensional analysis (e.g., $[LT^{-1}]$).
+
+---
+
+## Simulation Lab Modules (9 Labs)
+
+Access all nine interactive simulations under `/lab` (with keyboard shortcuts: `Space` Play/Pause, `N` Single Step, `R` Reset):
+
+| Module | Route | Physics & Numerical Features |
+| :--- | :--- | :--- |
+| **1. Sandbox** | `/lab` | Spawn dynamic or static **Circles, Rectangles, and Triangles** with custom mass, size, position, and initial velocity. Configure global gravity ($g$), friction ($\mu$), timestep ($\Delta t$), and restitution ($e$); toggle velocity/force vectors and motion trails; inspect live kinematics, forces, and KE/PE/mechanical energy; load 5 ready-made scenes. |
+| **2. Projectile Motion** | `/lab/projectile` | Adjust launch speed, angle, height, mass, and planetary gravity presets (**Earth, Moon, Mars, Jupiter**). Overlays the **Simulated path** (Velocity Verlet) against the **Predicted path** alongside live equation substitution for $T = rac{2u\sin	heta}{g}$, $H = rac{u^2\sin^2	heta}{2g}$, and $R = rac{u^2\sin 2	heta}{g}$. |
+| **3. Spring-Mass (SHM)** | `/lab/shm` | Symplectic Velocity Verlet oscillator solving $F = -kx$, $T = 2\pi\sqrt{m/k}$, and $\omega = \sqrt{k/m}$ with real-time kinetic-to-spring potential energy exchange and free-body force vectors. |
+| **4. Damped Oscillation** | `/lab/dhm` | RK4-integrated spring-mass-damper ($m x'' + c x' + k x = 0$) with automatic regime detection (**Underdamped $\zeta < 1$**, **Critically Damped**, **Overdamped**), critical damping ($c_c = 2\sqrt{km}$), damped frequency ($\omega_d$), dashpot animation, and 4 synchronized plots ($x, v, a, F$). |
+| **5. Pendulum** | `/lab/pendulum` | Solves the full **nonlinear** equation $	heta'' = -(g/L)\sin	heta$ via 4th-order Runge-Kutta (up to $\pm 170^\circ$), comparing the small-angle approximation ($T_0 = 2\pi\sqrt{L/g}$) against the exact elliptic-integral period $T = 4\sqrt{L/g}\,K(\sin	heta_0/2)$ and live rod tension. |
+| **6. Inclined Plane** | `/lab/incline` | Models Coulomb stick/slip friction ($f \le \mu_s N$ vs. $f_k = \mu_k N$), critical angle ($	an	heta_c = \mu_s$), weight component decomposition, applied up-slope forces, work done, and mechanical energy dissipated as heat. |
+| **7. Collisions** | `/lab/collision` | 1D momentum and restitution ($e$) laboratory with **Elastic** ($e=1$), **Inelastic**, and **Sticky** ($e=0$) presets, kinetic energy loss ($\Delta KE = rac{1}{2}\mu(1-e^2)v_{	ext{rel}}^2$), momentum plots ($p_1, p_2, p_{	ext{total}}$), and a `Before / After / Formula` table. |
+| **8. Circular Motion** | `/lab/circular` | Uniform and angularly accelerated ($lpha 
+eq 0$) circular motion computing tangential velocity ($v$), centripetal acceleration ($a_c = v^2/r$), centripetal force ($F_c = m a_c$), period ($T$), and frequency ($f$) across `Angular`, `Linear`, and `Force` chart tabs. |
+| **9. Rotational Dynamics** | `/lab/rotational` | Rigid-body torque and angular momentum lab supporting **7 body geometries** (*Solid disc, Solid cylinder, Solid sphere, Hollow sphere, Thin ring, Thin rod (centre), Thin rod (end)*), computing moment of inertia ($I$), net torque ($	au = rF\sin	heta$), angular acceleration ($lpha = 	au/I$), angular momentum ($L$), rotational KE, and power ($P = 	au\omega$). |
+
+---
+
+## Guided Experiments, Analytics & Formula Library
+
+- **Guided Experiments (`/experiments`):**
+  1. *Projectile Motion Verification* — Verify $T$, $H$, and $R$ across launch angles and planetary gravities.
+  2. *Conservation of Mechanical Energy* — Track $E = KE + PE$ on a frictionless pendulum with `<0.0001%` RK4 energy drift.
+  3. *Elastic and Inelastic Collision* — Verify momentum conservation and $\Delta KE$ across restitution coefficients.
+  4. *Simple Harmonic Motion* — Measure oscillation period against $2\pi\sqrt{m/k}$.
+  5. *Friction on an Inclined Plane* — Determine the critical slip angle and verify $a = g(\sin	heta - \mu_k\cos	heta)$.
+  - Every experiment lets you record multiple runs, write lab conclusions, and export a formatted **PDF Report**.
+- **Law Demonstrations (`/experiments/laws`):** 10 interactive sandbox demonstrations pairing visual multi-body physics with live formula substitution and a side-by-side formula reference panel.
+- **Analytics (`/analytics`):** Live multi-chart telemetry across Projectile, Pendulum, SHM, Inclined Plane, Collisions, and Sandbox simulations with `10 s` / `30 s` window toggles and **Export CSV**.
+- **Physics Concepts (`/concepts`):** 37 searchable physics equations organized across *Kinematics*, *Dynamics*, *Momentum*, *Energy*, *Oscillations*, and *Rotational Motion* with physical explanations, variable tables, and dimensional formulas.
+
+---
+
+## Screenshots Gallery
+
+| Multi-Body Sandbox (`/lab`) | Projectile Motion (`/lab/projectile`) |
+| :---: | :---: |
+| ![Sandbox Lab](docs/screenshots/02-sandbox-lab.png) | ![Projectile Motion](docs/screenshots/03-projectile-motion.png) |
+| **Damped Oscillation (`/lab/dhm`)** | **Nonlinear RK4 Pendulum (`/lab/pendulum`)** |
+| ![Damped Oscillation](docs/screenshots/04-damped-oscillation.png) | ![Nonlinear Pendulum](docs/screenshots/05-pendulum-rk4.png) |
+| **Inclined Plane (`/lab/incline`)** | **Rotational Dynamics (`/lab/rotational`)** |
+| ![Inclined Plane](docs/screenshots/06-inclined-plane.png) | ![Rotational Dynamics](docs/screenshots/07-rotational-dynamics.png) |
+| **Guided Experiment & PDF Report (`/experiments`)** | **Newton's Law Demonstrations (`/experiments/laws`)** |
+| ![Guided Experiment](docs/screenshots/08-guided-experiment.png) | ![Law Demonstrations](docs/screenshots/09-law-demonstrations.png) |
+| **Real-Time Analytics & CSV Export (`/analytics`)** | **Physics Concepts Formula Library (`/concepts`)** |
+| ![Analytics Telemetry](docs/screenshots/10-analytics-telemetry.png) | ![Physics Concepts](docs/screenshots/11-physics-concepts.png) |
+
+---
+
+## System Architecture
 
 ```text
 ┌───────────────────────────────────────────────────────────────┐
-│  React + TypeScript                                           │
-│  Dashboard · Lab · Concepts · Experiments · Analytics         │
-│  canvases draw from a per-frame feed; panels refresh at 10 Hz │
+│  React 19 + TypeScript (Vite / TanStack Router)               │
+│  Dashboard · Lab (9 Modules) · Concepts · Experiments · Data  │
+│  Canvases render per-frame snapshots; panels update at 10 Hz  │
 └───────────────────────────────┬───────────────────────────────┘
-                                │  commands in, JSON snapshots out
+                                │  Commands in, JSON snapshots out
 ┌───────────────────────────────▼───────────────────────────────┐
-│  WebAssembly (Emscripten, Embind)   physics_engine.wasm / .js │
-│  WebAPI facade: sandbox functions + sim* functions            │
+│  WebAssembly Bridge (Emscripten + Embind)                     │
+│  physics_engine.wasm / physics_engine.js                      │
+│  WebAPI Facade: Sandbox bindings + SimulationManager bindings │
 └───────────────────────────────┬───────────────────────────────┘
                                 │
 ┌───────────────────────────────▼───────────────────────────────┐
-│  C++ engine                                                   │
+│  C++17 Physics Engine (Zero Third-Party Dependencies)         │
 │  Sandbox:  PhysicsEngine → World → PhysicsObject, Force,      │
 │            CollisionManager                                   │
-│  Labs:     Simulation (abstract) → 5 experiments              │
+│  Labs:     Simulation (abstract) → Dedicated Sim Modules      │
 │  Shared:   FreeBodyDiagram, SeriesRecorder, Environment       │
 └───────────────────────────────────────────────────────────────┘
 ```
 
-**Principle: all physics is calculated in C++.** The browser sends commands (set a parameter, advance by
-this much time) and reads back JSON snapshots. It never integrates equations, and formula values shown
-next to simulated values are computed by the engine as well. The few display-only conversions (pixels,
-unit formatting, a percentage difference) are the only arithmetic in TypeScript. See
-[docs/WASM_API.md](docs/WASM_API.md) for the full interface.
-
-### The C++ class structure
+### C++ Engine Class Hierarchy
 
 ```mermaid
 classDiagram
@@ -145,184 +148,145 @@ classDiagram
     Shape <|-- Circle
     Shape <|-- Rectangle
     Shape <|-- Triangle
+
     class PhysicsObject { <<abstract>> }
     PhysicsObject <|-- DynamicObject
     PhysicsObject <|-- StaticObject
     PhysicsObject o-- Shape
+
     class Force { <<abstract>> +forceOn(obj)* +apply(obj) }
     Force <|-- GravityForce
     Force <|-- FrictionForce
     Force <|-- AppliedForce
+
     World o-- PhysicsObject
     World o-- Force
     World o-- CollisionManager
 ```
 
-### How a frame works
+### Frame Execution & Numerical Integration
 
-1. **Fixed timestep.** `Simulation::advance(seconds)` accumulates real time and calls `update(1/240 s)` a
-   whole number of times, so results do not depend on the display's frame rate (and one frame is clipped
-   at 0.25 s so a hidden tab cannot cause a burst of catch-up steps). The sandbox keeps its original
-   `dt` (default 0.05 s), which is adjustable.
-2. **Integration**, chosen per problem:
-
-| Simulation | Method | Why |
-|---|---|---|
-| Sandbox | Semi-implicit Euler (original engine) | Simple, stable for the interactive world |
-| Projectile | Velocity Verlet + exact landing instant | Exact for constant acceleration |
-| Spring-mass | Velocity Verlet with substeps | Symplectic: energy stays bounded |
-| Pendulum | RK4 (`rk4Step<N>` template) with substeps | Nonlinear equation; negligible energy drift |
-| Incline | Exact constant-acceleration kinematics, split at stick/slip and at the ends | Friction regime changes mid-step |
-| Collision | Exact free flight, analytic impulse at the contact instant | Contact time independent of timestep |
-
-3. **Rendering.** The animation loop writes each snapshot into a ref and notifies canvases directly;
-   React state (inspector, readouts, graphs) refreshes at 10 Hz, graphs at 5 Hz and decimated to ≤360
-   points. In a production-mode build every page holds ~60 fps, including 40 bodies and six live graphs.
+1. **Deterministic Fixed Timestep:** `Simulation::advance(seconds)` accumulates elapsed frame time and steps the engine in fixed `1/240 s` increments (clamping frame deltas at `0.25 s` so inactive browser tabs never trigger catch-up bursts). The Sandbox uses an adjustable timestep defaulting to `0.05 s`.
+2. **Problem-Specific Integrators:**
+   - **Sandbox:** Semi-implicit Euler for responsive multi-body interaction.
+   - **Projectile Motion:** Velocity Verlet with exact analytical landing-instant interpolation.
+   - **Spring-Mass (SHM):** Symplectic Velocity Verlet with substeps to keep total mechanical energy bounded.
+   - **Pendulum & Damped Oscillation:** 4th-order Runge-Kutta (`rk4Step<N>`) with substeps for nonlinear and velocity-damped dynamics.
+   - **Inclined Plane:** Piecewise exact constant-acceleration kinematics split cleanly at static-to-kinetic stick/slip transitions.
+   - **Collisions:** Exact free flight paired with analytic impulse resolution at the exact contact instant.
 
 ---
 
-## OOP concepts implemented
+## Object-Oriented Design
 
-Each use has a purpose; none were added for show.
+Every OOP principle in the C++17 codebase serves a direct architectural role:
 
-| Concept | Where | Purpose |
-|---|---|---|
-| **Abstraction** | `Shape`, `PhysicsObject`, `Force`, `Simulation` (pure virtual methods) | Callers work with the interface: `SimulationManager` runs any experiment without knowing which |
-| **Inheritance** | `Circle/Rectangle/Triangle : Shape`; `DynamicObject/StaticObject : PhysicsObject`; `GravityForce/FrictionForce/AppliedForce : Force`; `Projectile/InclinedPlane/Collision : Simulation`; `Pendulum/SHM : OscillatorSimulation : Simulation` | Shared behaviour once; the oscillator layer owns period measurement |
-| **Runtime polymorphism** | `World` applies every `Force` through `forceOn()`; each simulation implements its own `update()`; `SimulationFactory` returns `unique_ptr<Simulation>` | One loop drives different physics |
-| **Encapsulation** | Private state with validated setters (`setLaunchSpeed`, `setStaticFriction`, ...); parameter ranges declared once in `parameterSpecs()`; exception hierarchy (`Exceptions.h`) | Invalid states cannot be constructed; rejected changes leave the old value |
-| **Composition** | `PhysicsObject` has a `Shape`; `World` owns objects, forces and the collision manager; simulations own an `Environment` and a `SeriesRecorder`; `SimulationManager` owns the active simulation | "Has-a" relationships for structure that is not an "is-a" |
-| **Operator overloading** | `Vector2D`: `+ - * /`, unary `-`, `scalar * v`, `+= -= *= /=`, `== !=`, `<< >>`, plus `dot`, `cross`, `rotated` | Vector maths reads like the equations |
-| **Templates** | `ObjectManager<T>`, `TimeSeries<T>` (bounded ring buffer), `rk4Step<N, Derivative>`, `clampValue<T>` | Generic containers and integrators reused across types |
-| **Template Method** | `Simulation::advance()` / `setParameter()`, `Force::apply()` | The fixed-step loop, validation and application are written once; subclasses supply the hooks |
-| **Factory / Facade** | `SimulationFactory`; `WebAPI` | One place to add an experiment; one narrow door to JavaScript |
+| OOP Concept | Implementation in `backend/` | Engineering Purpose |
+| :--- | :--- | :--- |
+| **Abstraction** | `Shape`, `PhysicsObject`, `Force`, `Simulation` (pure virtual interfaces) | `SimulationManager` and `World` execute any simulation or body polymorphically without concrete coupling. |
+| **Inheritance** | `Circle/Rectangle/Triangle : Shape`; `DynamicObject/StaticObject : PhysicsObject`; `GravityForce/FrictionForce/AppliedForce : Force`; `Pendulum/SHM : OscillatorSimulation : Simulation` | Eliminates duplicated state and shares period-tracking logic across oscillators. |
+| **Runtime Polymorphism** | `World` applies forces via `Force::forceOn()`; each lab overrides `Simulation::update()`; `SimulationFactory` returns `std::unique_ptr<Simulation>` | Single simulation loop drives heterogeneous physical models. |
+| **Encapsulation** | Private state with validated setters (`setLaunchSpeed`, `setStaticFriction`), centralized `parameterSpecs()`, and custom `Exceptions.h` hierarchy | Prevents invalid physical states and preserves previous values on rejected inputs. |
+| **Composition** | `PhysicsObject` owns a `Shape`; `World` owns objects, forces, and `CollisionManager`; simulations own `Environment` and `SeriesRecorder` | Clean ownership boundaries via smart pointers. |
+| **Operator Overloading** | `Vector2D`: `+`, `-`, `*`, `/`, unary `-`, scalar multiplication, `+=`, `-=`, `*=`, `/=`, `==`, `!=`, `<<`, `>>`, `dot`, `cross`, `rotated` | Vector physics equations translate directly into readable C++. |
+| **Templates** | `ObjectManager<T>`, `TimeSeries<T>` (bounded ring buffer), `rk4Step<N, Derivative>`, `clampValue<T>` | Type-safe generic containers and numerical solvers reused across modules. |
+| **Design Patterns** | `SimulationFactory` (Factory), `WebAPI` (Facade), `Simulation::advance()` & `Force::apply()` (Template Method) | Single extension point for new modules and a narrow, stable JS/WASM boundary. |
 
 ---
 
-## Installation
+## Tech Stack
 
-**Prerequisites:** Node.js 20.19+ (or 22.12+) and npm. For the C++ tests, g++ with C++17. To rebuild the WebAssembly
-engine, the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html) (`emcc`).
+| Layer | Technologies |
+| :--- | :--- |
+| **Physics Engine** | C++17, Standard Template Library (STL), zero external C++ dependencies |
+| **WebAssembly Bridge** | Emscripten (`emcc`), Embind (`physics_engine.wasm` + `physics_engine.js`) |
+| **Frontend Framework** | React 19, TypeScript (strict mode), TanStack Start / Router, Vite |
+| **UI & Styling** | Tailwind CSS 4, shadcn/ui (Radix Primitives), Lucide Icons, Inter |
+| **Data Visualization** | Recharts (interactive telemetry), custom HTML5 Canvas renderers |
+| **Report & Data Export** | `jsPDF` (lazy-loaded PDF lab reports), native CSV telemetry exporter |
+| **Testing & QA** | Custom C++ assertion suite (`make test`), Playwright E2E suite (`e2e/`), ESLint + Prettier |
 
-### Run the web app
+---
 
+## Installation & Local Setup
+
+### Prerequisites
+- **Node.js** `20.19+` (or `22.12+`) and **npm**
+- **g++** with C++17 support *(optional, for running native C++ unit tests)*
+- **[Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html)** (`emcc`) *(optional — precompiled `physics_engine.js` and `physics_engine.wasm` are already bundled in `frontend/public/`)*
+
+### 1. Clone and Run the Web Application
 ```bash
-cd frontend
+git clone https://github.com/rohansolanke007/KINETIQ.git
+cd KINETIQ/frontend
 npm install
-npm run dev          # http://localhost:5173
+npm run dev
 ```
+Open `http://localhost:5173` in your browser.
 
-The compiled engine (`frontend/public/physics_engine.js` and `.wasm`) is included, so the app runs
-without Emscripten.
-
-### Build and test the C++ engine
-
+### 2. Build & Test the C++ Engine
 ```bash
 cd backend
-make                 # console application  -> bin/physics_engine
-make test            # unit tests (14 916 checks)
-make run             # run the console application
-make web             # recompile to WebAssembly (needs emcc); copies the result to ../frontend/public
+make          # Compiles native console binary -> bin/physics_engine
+make test     # Executes 14,916 C++ unit & analytical verification checks
+make run      # Runs the native console application
+make web      # Recompiles C++ to WebAssembly via build_web.sh -> ../frontend/public
 ```
 
-`make web` uses `build_web.sh`. If you add a `.cpp` file, add it to that script's source list.
-
-### Production build and checks
-
+### 3. Production Build & Static Checks
 ```bash
 cd frontend
-npm run build        # production build
-npx tsc --noEmit     # type-check
-npm run lint         # ESLint + Prettier
+npm run build        # Production bundle
+npx tsc --noEmit     # Strict TypeScript check
+npm run lint         # ESLint + Prettier verification
 ```
-
-### End-to-end tests
-
-```bash
-pip install playwright && playwright install chromium
-cd frontend && npm run dev                     # in one terminal
-python3 e2e/smoke_test.py                      # in another: 43 checks against hand-calculated values
-python3 e2e/capture_screenshots.py             # regenerates docs/screenshots
-```
-
-The PDF content check uses `pdftotext` (poppler) when it is installed.
 
 ---
 
-## Testing and verification
+## Testing & Verification
 
-- **C++ (`backend/tests/test_main.cpp`, `make test`)**: 14,916 checks, no framework needed. They compare the
-  simulations with analytic solutions: projectile T, H, R over 420 parameter combinations; SHM period and
-  energy; pendulum period against the exact elliptic-integral value from 5° to 170° and RK4 energy
-  conservation; incline kinematics, the critical angle, stick/slip and energy bookkeeping; collision
-  formulas for every mass ratio and restitution; free-body diagram sums (`ΣF = ma`); numeric edge cases and
-  validation. Several tests were *mutation-checked*: reintroducing the original collision bugs fails
-  243 and 1 checks respectively.
-- **Browser (`e2e/smoke_test.py`)**: 43 checks that load every page without console errors and read numbers
-  back from the UI (for example `T = 3.60 s`, `v₁′ = −3.40 m/s`, PDF text, CSV header).
-- **Static**: strict TypeScript, ESLint with the project's Prettier config (0 errors).
-
-### Bugs found in the original engine
-
-Fixed:
-
-1. Collisions between two dynamic bodies divided the impulse by 2 instead of by `1/mA + 1/mB`, so
-   **momentum was not conserved for unequal masses** (a 1 kg body hitting a 9 kg body turned a total
-   momentum of 10 into 74).
-2. A dynamic body hitting a **static** body created *first* passed straight through (inverted sign); the
-   other creation order worked.
-
-Restitution (previously fixed at 0.6 for bodies and 0.7 for walls) is now configurable; the defaults are
-unchanged, so existing scenes behave as before.
-
-Found and deliberately left alone (see Known limitations): the sandbox friction law uses a constant 9.8
-instead of the gravity setting, and its undo history is unbounded.
+- **C++ Unit & Physics Verification (`backend/tests/test_main.cpp`):** Runs **14,916 automated checks** verifying projectile $T, H, R$ across 420 parameter combinations, SHM period and energy conservation, nonlinear pendulum periods against exact elliptic integrals from $5^\circ$ to $170^\circ$, incline stick/slip critical angles, elastic/inelastic collision momentum and $\Delta KE$ across mass ratios, free-body diagram force sums ($\Sigma ec{F} = mec{a}$), and input validation exceptions.
+- **End-to-End Browser Suite (`e2e/smoke_test.py`):** Runs **43 Playwright checks** verifying zero console errors across all routes, numerical UI readouts, CSV headers, and generated PDF text:
+  ```bash
+  pip install playwright && playwright install chromium
+  cd frontend && npm run dev        # Terminal 1
+  python3 e2e/smoke_test.py         # Terminal 2
+  ```
 
 ---
 
-## Project structure
+## Project Structure
 
 ```text
-backend/                    C++ engine
-  include/, src/            classes (see the diagram above)
-  tests/test_main.cpp       unit tests          (make test)
-  build_web.sh, Makefile    WebAssembly and native builds
-  web/, mini_physics_engine.html   the original standalone page (kept)
-frontend/                   React app
-  public/physics_engine.*   compiled engine
-  src/routes/               pages (dashboard, lab, labs, analytics, experiments, concepts, about)
-  src/components/           canvases, panels, charts, shell, shadcn/ui
-  src/lib/physics/          engine bridge, hooks, scenes
-  src/lib/experiments/      experiment definitions, observations, PDF report
-e2e/                        Playwright smoke tests and screenshot script
-docs/                       WebAssembly API reference, screenshots
+KINETIQ/
+├── backend/                     # C++17 physics engine
+│   ├── include/                 # Abstract bases, simulation headers, Vector2D, Exceptions
+│   ├── src/                     # Engine implementations & Embind WebAPI facade
+│   ├── tests/test_main.cpp      # 14,916 C++ unit & analytical checks
+│   ├── build_web.sh             # Emscripten WebAssembly build script
+│   └── Makefile                 # Native & WebAssembly build targets
+├── frontend/                    # React 19 + TypeScript application
+│   ├── public/                  # Precompiled physics_engine.wasm & physics_engine.js
+│   └── src/
+│       ├── routes/              # Dashboard, Lab modules, Concepts, Experiments, Analytics, About
+│       ├── components/          # Physics canvases, FBD renderers, Recharts panels, shadcn/ui
+│       ├── lib/physics/         # WebAssembly bridge, React hooks, sandbox preset scenes
+│       └── lib/experiments/     # Guided experiment definitions, observations & jsPDF generator
+├── e2e/                         # Playwright smoke tests & automated screenshot capture
+└── docs/                        # WebAssembly API reference (WASM_API.md) & screenshots
 ```
-
-**Keyboard shortcuts** on the lab pages: `Space` play/pause, `N` step, `R` reset.
 
 ---
 
-## Known limitations
+## Known Limitations & Future Scope
 
-- Triangle and rectangle collisions in the sandbox still use bounding circles (as documented in the
-  original code); the dedicated collision module is one-dimensional and uses discs.
-- The sandbox friction law is the original `μ m·9.8` (it does not follow the gravity slider), and it has
-  no springs, pendulum constraints or contact (normal-force) model; the dedicated modules cover that
-  physics. Wall bounces and collisions are impulses, so they are not drawn in the sandbox free-body
-  diagram.
-- The sandbox keeps its original semi-implicit Euler integrator, so energy drifts by a few percent in
-  frictionless runs at `dt = 0.05`; the dedicated simulations use the more accurate methods above.
-- Observations, notes, "recently explored" and progress are stored in the browser's `localStorage`.
-- The PDF's built-in font has no Greek letters, so equations in reports are written in ASCII
-  (`theta`, `mu_s`).
-- Not verified here: Safari and Firefox (tested in Chromium).
+### Known Limitations
+- **Sandbox Collision Geometry:** Polygon shapes (rectangles and triangles) in the multi-body Sandbox use bounding-circle collision detection; dedicated collision physics uses exact 1D disc impulse resolution.
+- **Sandbox Friction & Integrator:** The multi-body Sandbox retains its original $\mu m \cdot 9.8$ friction law and semi-implicit Euler integrator (`dt = 0.05 s`) for backward compatibility with existing scenes, whereas dedicated lab modules use full variable-$g$ Coulomb friction and higher-order integrators.
+- **Client-Side Persistence:** Recorded experiment observations, notes, and learning progress are stored in browser `localStorage`.
 
-## Future scope
-
-- Sandbox springs, pendulum constraints and joints; rotation and angular momentum (torque, moment of
-  inertia); proper polygon collision (SAT).
-- Circular motion and orbital simulations (the dashboard card is marked *Planned*).
-- Air resistance and damping, with a damped-oscillator experiment.
-- Two-dimensional collisions in the dedicated module; shareable experiment links.
-- Saving and loading scenes and observations to a file or account; a teacher view for collecting reports.
-- More experiments (Hooke's law, momentum in two dimensions), and automated visual regression tests.
+### Future Scope
+- Separating Axis Theorem (SAT) polygon collisions, rotational torque, and spring/pendulum constraints inside the multi-body Sandbox.
+- 2D oblique collision module and damped-oscillator guided experiment.
+- Air drag modeling and orbital mechanics simulations.
+- Cloud/file export for custom sandbox scenes and shareable experiment URLs.
